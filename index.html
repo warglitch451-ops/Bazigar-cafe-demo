@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baazigar Restaurant & Cafe | Al Karama, Dubai</title>
+    <meta name="description" content="Baazigar Restaurant & Cafe — Your Next Obsession Has a Name. Opening soon in Al Karama, Dubai. Gourmet dining, barista coffee, signature mocktails & curated sheesha.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <style>
+        :root {
+            --espresso: #140F0D;
+            --mocha: #1F1815;
+            --gold: #C89D66;
+            --gold-light: #EAD0A8;
+            --terracotta: #D95D39;
+            --white: #FAF6F0;
+            --dim: #A69E99;
+            --glass: rgba(20, 15, 13, 0.88);
+            --border: rgba(200, 157, 102, 0.22);
+            --transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; outline: none; }
+        html { scroll-behavior: smooth; }
+        body {
+            background-color: var(--espresso);
+            color: var(--white);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.65;
+        }
+
+        h1, h2, h3, h4, .font-serif { font-family: 'Cormorant Garamond', serif; font-weight: 600; }
+
+        /* GPU-accelerated scroll progress bar */
+        #scroll-progress {
+            position: fixed; top: 0; left: 0; width: 100%; height: 3px;
+            background: linear-gradient(90deg, var(--terracotta), var(--gold), var(--gold-light));
+            transform-origin: left center;
+            transform: scaleX(0);
+            will-change: transform;
+            z-index: 2500;
+            pointer-events: none;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed; top: 0; width: 100%; padding: 18px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000; transition: var(--transition);
+        }
+        nav.scrolled {
+            padding: 13px 5%;
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo { text-decoration: none; display: flex; flex-direction: column; }
+        .logo h1 { font-size: 28px; letter-spacing: 4px; color: var(--gold-light); line-height: 1; }
+        .logo span { font-size: 10px; text-transform: uppercase; letter-spacing: 2.5px; color: var(--gold); margin-top: 5px; }
+
+        .nav-links { display: flex; gap: 36px; }
+        .nav-links a {
+            text-decoration: none; color: var(--white); font-size: 13px;
+            font-weight: 500; text-transform: uppercase; letter-spacing: 1.5px;
+            transition: var(--transition);
+        }
+        .nav-links a:hover { color: var(--gold); }
+
+        .nav-actions { display: flex; align-items: center; gap: 14px; }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold), #A67C4B);
+            color: var(--espresso); padding: 14px 28px; text-decoration: none;
+            font-weight: 700; font-size: 12px; text-transform: uppercase;
+            letter-spacing: 1.5px; transition: var(--transition); border: 1px solid var(--gold);
+            display: inline-flex; align-items: center; gap: 9px; cursor: pointer;
+            will-change: transform;
+        }
+        .btn-gold:hover { background: var(--white); border-color: var(--white); transform: translateY(-2px); }
+
+        .btn-wa {
+            background: rgba(37, 211, 102, 0.14);
+            color: #7DF5A8; padding: 14px 24px; text-decoration: none;
+            font-weight: 600; font-size: 12px; text-transform: uppercase;
+            letter-spacing: 1.4px; transition: var(--transition);
+            border: 1px solid rgba(37, 211, 102, 0.45);
+            display: inline-flex; align-items: center; gap: 9px; cursor: pointer;
+            will-change: transform;
+        }
+        .btn-wa:hover { background: #25D366; color: #0B1410; border-color: #25D366; transform: translateY(-2px); }
+
+        .btn-secondary {
+            background: rgba(20, 15, 13, 0.65); color: var(--white); padding: 14px 28px;
+            text-decoration: none; font-weight: 600; font-size: 12px;
+            text-transform: uppercase; letter-spacing: 1.5px;
+            border: 1px solid var(--border); transition: var(--transition);
+            display: inline-flex; align-items: center; gap: 9px;
+            will-change: transform;
+        }
+        .btn-secondary:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+        .mobile-toggle { display: none; font-size: 24px; color: var(--gold); cursor: pointer; background: none; border: none; }
+
+        /* Hero Section */
+        #hero {
+            min-height: 100vh; width: 100%; position: relative;
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden; padding: 115px 5% 85px;
+            background: radial-gradient(circle at center, var(--mocha) 0%, var(--espresso) 100%);
+        }
+        #three-canvas {
+            position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; cursor: grab;
+        }
+        #three-canvas:active { cursor: grabbing; }
+        .hero-vignette {
+            position: absolute; inset: 0; z-index: 2; pointer-events: none;
+            background: radial-gradient(circle at center, rgba(20,15,13,0.18) 0%, rgba(20,15,13,0.88) 85%);
+        }
+
+        .hero-content {
+            position: relative; z-index: 3; text-align: center;
+            max-width: 920px; pointer-events: none;
+        }
+        .hero-content a, .hero-content button { pointer-events: auto; }
+
+        .status-badge {
+            display: inline-flex; align-items: center; gap: 10px;
+            background: rgba(217, 93, 57, 0.14);
+            border: 1px solid rgba(217, 93, 57, 0.45);
+            padding: 8px 20px; border-radius: 50px; margin-bottom: 24px;
+        }
+        .status-badge .dot {
+            width: 8px; height: 8px; background: var(--terracotta); border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        .status-badge span { font-size: 12px; text-transform: uppercase; letter-spacing: 2px; color: #FF9E80; font-weight: 600; }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(217, 93, 57, 0.45); }
+            70% { box-shadow: 0 0 0 10px rgba(217, 93, 57, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(217, 93, 57, 0); }
+        }
+
+        .hero-content h2 {
+            font-size: clamp(40px, 7.2vw, 84px); line-height: 1.06;
+            margin-bottom: 20px; color: var(--white);
+        }
+        .hero-content h2 em { font-style: italic; color: var(--gold); font-weight: 400; }
+
+        .hero-content p {
+            font-size: clamp(16px, 1.9vw, 19px); color: var(--gold-light);
+            margin: 0 auto 34px; max-width: 700px; font-weight: 300;
+        }
+
+        .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+        .hint-3d {
+            margin-top: 24px; font-size: 11px; letter-spacing: 2px;
+            text-transform: uppercase; color: var(--dim); opacity: 0.8;
+        }
+
+        /* Sections */
+        .section-padding { padding: 105px 5%; content-visibility: auto; contain-intrinsic-size: 700px; }
+        .section-header { text-align: center; margin-bottom: 65px; }
+        .section-header h3 { font-size: 12px; text-transform: uppercase; color: var(--terracotta); letter-spacing: 4px; margin-bottom: 12px; font-family: 'Plus Jakarta Sans', sans-serif; }
+        .section-header h2 { font-size: clamp(32px, 5vw, 52px); color: var(--gold-light); }
+
+        .experience-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 26px;
+            max-width: 1240px; margin: 0 auto;
+        }
+        .exp-card {
+            background: var(--mocha); padding: 42px 34px; position: relative;
+            overflow: hidden; border: 1px solid var(--border);
+            transition: var(--transition); transform-style: preserve-3d;
+            will-change: transform;
+        }
+        .exp-card:hover { border-color: var(--gold); }
+        .exp-card i { font-size: 34px; color: var(--gold); margin-bottom: 22px; display: block; }
+        .exp-card h4 { font-size: 27px; margin-bottom: 12px; color: var(--white); }
+        .exp-card p { color: var(--dim); font-size: 14.5px; }
+
+        /* Menu */
+        #menu { background-color: #1A1412; }
+        .menu-tabs { display: flex; justify-content: center; gap: 12px; margin-bottom: 46px; flex-wrap: wrap; }
+        .tab-btn {
+            background: transparent; border: 1px solid var(--border);
+            color: var(--gold-light); padding: 11px 22px; cursor: pointer;
+            font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px;
+            text-transform: uppercase; letter-spacing: 1.5px; transition: var(--transition);
+        }
+        .tab-btn.active, .tab-btn:hover { background: var(--gold); color: var(--espresso); border-color: var(--gold); font-weight: 700; }
+
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+        .menu-item {
+            display: flex; gap: 18px; padding-bottom: 22px;
+            border-bottom: 1px dashed var(--border);
+        }
+        .menu-img {
+            width: 78px; height: 78px; background: var(--mocha); border-radius: 50%;
+            overflow: hidden; flex-shrink: 0; border: 2px solid var(--gold);
+            display: flex; align-items: center; justify-content: center; color: var(--gold);
+        }
+        .menu-img img { width: 100%; height: 100%; object-fit: cover; }
+        .menu-info { flex-grow: 1; }
+        .menu-info h5 { font-size: 20px; color: var(--gold-light); display: flex; justify-content: space-between; gap: 12px; margin-bottom: 5px; }
+        .menu-info h5 span { color: var(--gold); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 600; white-space: nowrap; }
+        .menu-info p { font-size: 14px; color: var(--dim); }
+
+        /* Reservation & VIP Pass */
+        .contact-container {
+            display: grid; grid-template-columns: 1fr 1.05fr; gap: 68px;
+            align-items: center; max-width: 1200px; margin: 0 auto;
+        }
+        .location-info h3 { font-size: 12px; text-transform: uppercase; color: var(--terracotta); letter-spacing: 4px; margin-bottom: 10px; font-family: 'Plus Jakarta Sans', sans-serif; }
+        .location-info h2 { font-size: clamp(32px, 4.5vw, 48px); margin-bottom: 24px; color: var(--white); }
+
+        .loc-item { display: flex; gap: 18px; margin-bottom: 22px; }
+        .loc-item i { color: var(--gold); font-size: 20px; margin-top: 4px; }
+        .loc-item h6 { font-size: 16px; color: var(--white); margin-bottom: 4px; font-family: 'Plus Jakarta Sans', sans-serif; }
+        .loc-item p, .loc-item a { color: var(--dim); text-decoration: none; font-size: 14.5px; transition: var(--transition); }
+        .loc-item a:hover { color: var(--gold); }
+
+        .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+
+        .vip-form { background: var(--mocha); padding: 46px; border: 1px solid var(--border); }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--gold); margin-bottom: 8px; }
+        .form-group input, .form-group select {
+            width: 100%; background: rgba(255,255,255,0.04);
+            border: 1px solid var(--border); padding: 14px 16px;
+            color: var(--white); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14.5px;
+        }
+        .form-group select option { background: var(--espresso); color: var(--white); }
+        .form-group input:focus, .form-group select:focus { border-color: var(--gold); }
+
+        .submit-btn {
+            width: 100%; background: var(--gold); color: var(--espresso); border: none;
+            padding: 17px; font-weight: 700; font-size: 13px; text-transform: uppercase;
+            letter-spacing: 2px; cursor: pointer; transition: var(--transition);
+        }
+        .submit-btn:hover { background: var(--white); }
+
+        #vip-ticket {
+            display: none; text-align: center; padding: 28px 22px;
+            background: linear-gradient(145deg, #241B17, #140F0D);
+            border: 1px solid var(--gold);
+        }
+        .ticket-code {
+            display: inline-block; padding: 6px 16px; border: 1px dashed var(--gold);
+            color: var(--gold-light); font-weight: 700; letter-spacing: 3px;
+            margin: 12px 0; font-size: 15px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 72px 5% 92px; background: #0D0A09;
+            border-top: 1px solid var(--border);
+        }
+        .footer-top {
+            display: flex; justify-content: space-between; align-items: flex-start;
+            margin-bottom: 48px; flex-wrap: wrap; gap: 40px; max-width: 1200px; margin-left: auto; margin-right: auto;
+        }
+        .footer-brand { max-width: 400px; }
+        .footer-brand h2 { font-size: 32px; letter-spacing: 4px; color: var(--gold-light); margin-bottom: 14px; }
+        .footer-brand p { color: var(--dim); margin-bottom: 22px; font-size: 14.5px; }
+
+        .social-links { display: flex; gap: 14px; }
+        .social-links a {
+            width: 44px; height: 44px; border: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--gold); text-decoration: none; transition: var(--transition);
+        }
+        .social-links a:hover { background: var(--gold); color: var(--espresso); transform: translateY(-3px); }
+
+        .footer-links h5 { font-size: 18px; color: var(--white); margin-bottom: 18px; }
+        .footer-links ul { list-style: none; }
+        .footer-links ul li { margin-bottom: 10px; }
+        .footer-links ul li a { color: var(--dim); text-decoration: none; transition: var(--transition); font-size: 14px; }
+        .footer-links ul li a:hover { color: var(--gold); }
+
+        .footer-bottom {
+            max-width: 1200px; margin: 0 auto; padding-top: 28px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            display: flex; justify-content: space-between; align-items: center;
+            color: #777; font-size: 13px; flex-wrap: wrap; gap: 16px;
+        }
+
+        /* Sticky Mobile Bar */
+        .mobile-bar {
+            display: none; position: fixed; bottom: 0; left: 0; width: 100%;
+            background: rgba(20, 15, 13, 0.96); backdrop-filter: blur(10px);
+            border-top: 1px solid var(--border); padding: 10px 4%;
+            z-index: 1500; gap: 10px;
+        }
+        .mobile-bar a {
+            flex: 1; text-align: center; padding: 12px 8px; text-decoration: none;
+            font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+        }
+        .m-vip { background: var(--gold); color: var(--espresso); }
+        .m-wa { background: #25D366; color: #0B1410; }
+
+        /* Mobile Drawer */
+        .mobile-menu {
+            position: fixed; top: 0; right: 0; width: 100%; height: 100%;
+            background: var(--espresso); z-index: 2000;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            gap: 28px; transform: translateX(100%); transition: transform 0.38s ease;
+            will-change: transform;
+        }
+        .mobile-menu.active { transform: translateX(0); }
+        .mobile-menu a { font-size: 28px; color: var(--white); text-decoration: none; font-family: 'Cormorant Garamond', serif; }
+        .close-menu { position: absolute; top: 26px; right: 26px; font-size: 28px; color: var(--gold); cursor: pointer; background: none; border: none; }
+
+        @media (max-width: 1024px) {
+            .contact-container { grid-template-columns: 1fr; gap: 48px; }
+            .nav-links, .nav-actions { display: none; }
+            .mobile-toggle { display: inline-flex; }
+        }
+        @media (max-width: 768px) {
+            .section-padding { padding: 78px 5%; }
+            .menu-grid { grid-template-columns: 1fr; }
+            .vip-form { padding: 30px 20px; }
+            .mobile-bar { display: flex; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="scroll-progress"></div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="close-menu" onclick="toggleMenu()" aria-label="Close menu"><i class="fas fa-times"></i></button>
+        <a href="#hero" onclick="toggleMenu()">Home</a>
+        <a href="#experience" onclick="toggleMenu()">Experience</a>
+        <a href="#menu" onclick="toggleMenu()">Menu</a>
+        <a href="#location" onclick="toggleMenu()">Reserve & Visit</a>
+        <a href="#vip" style="color: var(--gold);" onclick="toggleMenu()">Claim VIP Pass</a>
+    </div>
+
+    <nav id="navbar">
+        <a href="#hero" class="logo">
+            <h1>BAAZIGAR</h1>
+            <span>Restaurant & Cafe • Dubai</span>
+        </a>
+        <div class="nav-links">
+            <a href="#hero">Home</a>
+            <a href="#experience">Experience</a>
+            <a href="#menu">Menu</a>
+            <a href="#location">Reservations</a>
+        </div>
+        <div class="nav-actions">
+            <a href="https://wa.me/971500000000?text=Hi%20Baazigar%2C%20I%27d%20like%20to%20inquire%20about%20reservations%20in%20Al%20Karama." target="_blank" rel="noopener" class="btn-wa">
+                <i class="fab fa-whatsapp"></i> WhatsApp
+            </a>
+            <a href="#vip" class="btn-gold">VIP Pass</a>
+        </div>
+        <button class="mobile-toggle" onclick="toggleMenu()" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+    </nav>
+
+    <section id="hero">
+        <canvas id="three-canvas"></canvas>
+        <div class="hero-vignette"></div>
+        <div class="hero-content">
+            <div class="status-badge">
+                <div class="dot"></div>
+                <span>Opening Soon • Al Karama, Dubai</span>
+            </div>
+            <h2>Your Next Obsession<br>Has a Name — <em>Baazigar.</em></h2>
+            <p>One Place. Endless Experiences. Gourmet multi-cuisine dining, handcrafted barista coffee, signature mocktails, and curated sheesha in Al Karama.</p>
+            <div class="hero-btns">
+                <a href="#vip" class="btn-gold"><i class="fas fa-crown"></i> Join Launch Guestlist</a>
+                <a href="https://wa.me/971500000000?text=Hi%20Baazigar%2C%20I%27d%20like%20to%20book%20a%20table%20when%20you%20open." target="_blank" rel="noopener" class="btn-wa">
+                    <i class="fab fa-whatsapp"></i> Reserve via WhatsApp
+                </a>
+                <a href="#menu" class="btn-secondary"><i class="fas fa-utensils"></i> Explore Menu</a>
+            </div>
+            <div class="hint-3d">Drag or tap the 3D cloche to unveil</div>
+        </div>
+    </section>
+
+    <section id="experience" class="section-padding">
+        <div class="section-header">
+            <h3>The Baazigar Way</h3>
+            <h2>More Than a Place, It's an Experience</h2>
+        </div>
+        <div class="experience-grid">
+            <div class="exp-card" data-tilt>
+                <i class="fas fa-utensils"></i>
+                <h4>Gourmet Food</h4>
+                <p>Curated multi-cuisine plates crafted for shared tables—from signature bowls to fire-grilled mains and indulgent desserts.</p>
+            </div>
+            <div class="exp-card" data-tilt>
+                <i class="fas fa-mug-hot"></i>
+                <h4>Barista Creations</h4>
+                <p>Precision-pulled specialty coffee for every mood—velvety Flat Whites, Cappuccinos, and chilled signature lattes.</p>
+            </div>
+            <div class="exp-card" data-tilt>
+                <i class="fas fa-martini-glass-citrus"></i>
+                <h4>Signature Mocktails</h4>
+                <p>House-crafted botanical coolers and vibrant fruit infusions mixed fresh for effortless catch-ups.</p>
+            </div>
+            <div class="exp-card" data-tilt>
+                <i class="fas fa-wind"></i>
+                <h4>Curated Sheesha</h4>
+                <p>Artisanal coffee and refined sheesha blends crafted for unhurried evenings in a warm, plush Al Karama lounge.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="section-padding">
+        <div class="section-header">
+            <h3>Flavours That Break The Screen</h3>
+            <h2>Menu Preview</h2>
+            <p style="color: var(--dim); max-width: 600px; margin: 12px auto 0; font-size: 14.5px;">Final launch menu dishes and confirmed AED prices update directly in the list below.</p>
+        </div>
+
+        <div class="menu-tabs">
+            <button class="tab-btn active" onclick="filterMenu('all', this)">All Highlights</button>
+            <button class="tab-btn" onclick="filterMenu('dining', this)">Gourmet Dining</button>
+            <button class="tab-btn" onclick="filterMenu('barista', this)">Barista & Mocktails</button>
+            <button class="tab-btn" onclick="filterMenu('sheesha', this)">Sheesha Lounge</button>
+        </div>
+
+        <div class="menu-grid" id="menu-container"></div>
+    </section>
+
+    <section id="location" class="section-padding">
+        <div class="contact-container">
+            <div class="location-info">
+                <h3>Reservations & Al Karama</h3>
+                <h2>Book Your Table or Connect Direct.</h2>
+                <p style="color: var(--dim); margin-bottom: 24px;">Planning a group hangout, dinner catch-up, or opening-week table in Al Karama? Reach us directly on WhatsApp or claim your VIP pass.</p>
+
+                <div class="location-details">
+                    <div class="loc-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h6>Location</h6>
+                            <p>Al Karama, Dubai, United Arab Emirates</p>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Al+Karama+Dubai+UAE" target="_blank" rel="noopener" style="color: var(--gold); text-decoration: underline;">Open in Google Maps →</a>
+                        </div>
+                    </div>
+                    <div class="loc-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <div>
+                            <h6>Direct WhatsApp Desk</h6>
+                            <p>Fast table inquiries & group bookings (update with confirmed UAE number)</p>
+                        </div>
+                    </div>
+                    <div class="loc-item">
+                        <i class="fab fa-instagram"></i>
+                        <div>
+                            <h6>Official Instagram</h6>
+                            <a href="https://www.instagram.com/baazigarcafedubai" target="_blank" rel="noopener">@baazigarcafedubai • @baazigar.dxb</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cta-row">
+                    <a href="https://wa.me/971500000000?text=Hi%20Baazigar%2C%20I%27d%20like%20to%20reserve%20a%20table%20in%20Al%20Karama." target="_blank" rel="noopener" class="btn-wa">
+                        <i class="fab fa-whatsapp"></i> Message on WhatsApp
+                    </a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Al+Karama+Dubai+UAE" target="_blank" rel="noopener" class="btn-secondary">
+                        <i class="fas fa-location-dot"></i> Directions
+                    </a>
+                </div>
+            </div>
+
+            <div class="vip-form" id="vip">
+                <h3 style="color: var(--gold-light); font-size: 32px; margin-bottom: 8px;">VIP Opening Pass</h3>
+                <p style="color: var(--dim); font-size: 14px; margin-bottom: 24px;">Submit your details below to lock in opening-week priority notifications and reservation access.</p>
+
+                <form id="guestlistForm" onsubmit="handleForm(event)">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="name" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>WhatsApp / Phone Number</label>
+                        <input type="tel" id="phone" placeholder="+971 50 000 0000" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Reservation / Experience Type</label>
+                        <select id="interest">
+                            <option value="Table Reservation — Gourmet Dining & Mocktails">Table Reservation — Gourmet Dining & Mocktails</option>
+                            <option value="Cafe & Coffee Seating">Cafe & Specialty Coffee Seating</option>
+                            <option value="Evening Sheesha Lounge Table">Evening Sheesha Lounge Table</option>
+                            <option value="Group / Celebration Booking">Group / Celebration Booking</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="submit-btn" id="vipSubmitBtn">Submit VIP Pass Request</button>
+                </form>
+
+                <div id="vip-ticket">
+                    <i class="fas fa-crown" style="color: var(--gold); font-size: 28px;"></i>
+                    <h4 style="font-size: 26px; color: var(--gold-light); margin-top: 8px;">VIP Pass Registered</h4>
+                    <p id="ticket-guest" style="color: var(--white); font-weight: 600; margin-top: 4px;"></p>
+                    <div class="ticket-code" id="ticket-id">#BZ-2026</div>
+                    <p id="ticket-pref" style="color: var(--dim); font-size: 13px; margin-bottom: 18px;"></p>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
+                        <a id="ticketWaLink" href="#" target="_blank" rel="noopener" class="btn-wa" style="flex: 1; justify-content: center;">
+                            <i class="fab fa-whatsapp"></i> Confirm via WhatsApp
+                        </a>
+                        <a href="https://www.instagram.com/baazigarcafedubai" target="_blank" rel="noopener" class="btn-gold" style="flex: 1; justify-content: center;">
+                            <i class="fab fa-instagram"></i> Instagram
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-top">
+            <div class="footer-brand">
+                <h2>BAAZIGAR</h2>
+                <p>Taste. Relax. Connect. All under one roof in Al Karama, Dubai. Something extraordinary is coming soon.</p>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/baazigarcafedubai" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/971500000000" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Al+Karama+Dubai+UAE" target="_blank" rel="noopener" aria-label="Location"><i class="fas fa-map-marker-alt"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h5>Explore</h5>
+                <ul>
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#menu">Menu Preview</a></li>
+                    <li><a href="#vip">VIP Guestlist</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h5>Al Karama, Dubai</h5>
+                <ul>
+                    <li><a href="https://www.instagram.com/baazigarcafedubai" target="_blank" rel="noopener">@baazigarcafedubai</a></li>
+                    <li><a href="https://www.instagram.com/baazigar.dxb" target="_blank" rel="noopener">@baazigar.dxb</a></li>
+                    <li><a href="https://www.google.com/maps/search/?api=1&query=Al+Karama+Dubai+UAE" target="_blank" rel="noopener">Al Karama, Dubai, UAE</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Baazigar Restaurant & Cafe Dubai. All rights reserved.</p>
+            <p>Al Karama • Dubai, UAE</p>
+        </div>
+    </footer>
+
+    <div class="mobile-bar">
+        <a href="#vip" class="m-vip"><i class="fas fa-crown"></i> VIP Pass</a>
+        <a href="https://wa.me/971500000000?text=Hi%20Baazigar%2C%20I%27d%20like%20to%20book%20a%20table." target="_blank" rel="noopener" class="m-wa"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+    </div>
+
+    <script>
+        // Replace with Baazigar's confirmed WhatsApp digits (e.g., 971501234567) and optional webhook endpoint
+        const WHATSAPP_NUMBER = '971500000000';
+        const VIP_WEBHOOK_URL = '';
+
+        // --- Smooth 60fps Three.js Scene ---
+        const canvas = document.querySelector('#three-canvas');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.z = 7.6;
+
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
+
+        const clocheGroup = new THREE.Group();
+        const domeGroup = new THREE.Group();
+
+        const goldMat = new THREE.MeshStandardMaterial({ color: 0xC89D66, metalness: 0.88, roughness: 0.16 });
+        const dome = new THREE.Mesh(new THREE.SphereGeometry(1.85, 36, 24, 0, Math.PI * 2, 0, Math.PI / 2), goldMat);
+        domeGroup.add(dome);
+
+        const handle = new THREE.Mesh(new THREE.SphereGeometry(0.17, 16, 16), goldMat);
+        handle.position.y = 1.98;
+        domeGroup.add(handle);
+        clocheGroup.add(domeGroup);
+
+        const core = new THREE.Mesh(
+            new THREE.OctahedronGeometry(0.62, 0),
+            new THREE.MeshStandardMaterial({ color: 0xEAD0A8, emissive: 0xD95D39, emissiveIntensity: 0.85, metalness: 0.6, roughness: 0.25 })
+        );
+        core.position.y = 0.62;
+        clocheGroup.add(core);
+
+        const tray = new THREE.Mesh(new THREE.CylinderGeometry(2.3, 2.2, 0.12, 36), goldMat);
+        tray.position.y = -0.06;
+        clocheGroup.add(tray);
+
+        clocheGroup.position.y = -0.5;
+        scene.add(clocheGroup);
+
+        const ring1 = new THREE.Mesh(new THREE.TorusGeometry(3.15, 0.02, 12, 72), new THREE.MeshStandardMaterial({ color: 0xC89D66, transparent: true, opacity: 0.5 }));
+        ring1.rotation.x = Math.PI / 2.4;
+        scene.add(ring1);
+
+        const ring2 = new THREE.Mesh(new THREE.TorusGeometry(3.75, 0.015, 12, 72), new THREE.MeshStandardMaterial({ color: 0xD95D39, transparent: true, opacity: 0.35 }));
+        ring2.rotation.x = Math.PI / 3;
+        ring2.rotation.y = Math.PI / 4;
+        scene.add(ring2);
+
+        const pCount = 160;
+        const pGeo = new THREE.BufferGeometry();
+        const pPos = new Float32Array(pCount * 3);
+        for (let i = 0; i < pCount * 3; i++) pPos[i] = (Math.random() - 0.5) * 14;
+        pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+        const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({ size: 0.032, color: 0xEAD0A8, transparent: true, opacity: 0.75 }));
+        scene.add(particles);
+
+        scene.add(new THREE.AmbientLight(0xfff5e8, 0.7));
+        const keyLight = new THREE.PointLight(0xffffff, 1.7);
+        keyLight.position.set(5, 6, 6);
+        scene.add(keyLight);
+
+        let targetX = 0, targetY = 0, isOpen = false, liftProgress = 0;
+        window.addEventListener('pointermove', (e) => {
+            targetX = (e.clientX / window.innerWidth) - 0.5;
+            targetY = (e.clientY / window.innerHeight) - 0.5;
+        }, { passive: true });
+
+        canvas.addEventListener('click', () => { isOpen = !isOpen; });
+
+        function renderLoop() {
+            requestAnimationFrame(renderLoop);
+            clocheGroup.rotation.y += 0.005;
+            clocheGroup.rotation.x += (targetY * 0.4 - clocheGroup.rotation.x) * 0.06;
+            clocheGroup.rotation.z += (-targetX * 0.4 - clocheGroup.rotation.z) * 0.06;
+
+            liftProgress += ((isOpen ? 1.35 : 0) - liftProgress) * 0.08;
+            domeGroup.position.y = liftProgress;
+
+            core.rotation.y -= 0.02;
+            ring1.rotation.z += 0.007;
+            ring2.rotation.y -= 0.005;
+            particles.rotation.y += 0.0008;
+            renderer.render(scene, camera);
+        }
+        renderLoop();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }, { passive: true });
+
+        // --- Throttled Scroll Bar & Navbar (Zero Layout Thrash) ---
+        const scrollBar = document.getElementById('scroll-progress');
+        const navbar = document.getElementById('navbar');
+        let scrollTicking = false;
+
+        window.addEventListener('scroll', () => {
+            if (!scrollTicking) {
+                requestAnimationFrame(() => {
+                    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+                    const ratio = maxScroll > 0 ? Math.min(Math.max(window.scrollY / maxScroll, 0), 1) : 0;
+                    scrollBar.style.transform = `scaleX(${ratio})`;
+                    navbar.classList.toggle('scrolled', window.scrollY > 50);
+                    scrollTicking = false;
+                });
+                scrollTicking = true;
+            }
+        }, { passive: true });
+
+        // --- Throttled 3D Card Tilt ---
+        document.querySelectorAll('[data-tilt]').forEach(card => {
+            let rafId = null;
+            card.addEventListener('pointermove', (e) => {
+                if (rafId) return;
+                const clientX = e.clientX, clientY = e.clientY;
+                rafId = requestAnimationFrame(() => {
+                    const rect = card.getBoundingClientRect();
+                    const rx = ((clientY - rect.top - rect.height / 2) / rect.height) * -10;
+                    const ry = ((clientX - rect.left - rect.width / 2) / rect.width) * 10;
+                    card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-6px)`;
+                    rafId = null;
+                });
+            }, { passive: true });
+            card.addEventListener('pointerleave', () => {
+                if (rafId) cancelAnimationFrame(rafId);
+                card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0)';
+            });
+        });
+
+        // --- Menu Items (Ready for Confirmed Dishes & AED Prices) ---
+        const menuData = [
+            { category: 'dining', name: 'Signature Rice & Grill Bowl', price: 'AED —', desc: 'Update with confirmed menu item & AED price once approved.', img: 'https://images.unsplash.com/photo-1563379091339-03b21bc4a4f8?auto=format&fit=crop&w=200' },
+            { category: 'dining', name: 'House Grilled Main', price: 'AED —', desc: 'Update with confirmed signature entree & AED price once approved.', img: 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=200' },
+            { category: 'dining', name: 'Artisanal Pasta / Sharing Plate', price: 'AED —', desc: 'Update with confirmed sharing dish & AED price once approved.', img: 'https://images.unsplash.com/photo-1473093226795-af9932fe5856?auto=format&fit=crop&w=200' },
+            { category: 'barista', name: 'Signature Specialty Coffee', price: 'AED —', desc: 'Flat White, Cappuccino, or house blend—add confirmed AED price.', img: 'https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=200' },
+            { category: 'barista', name: 'Chilled Iced Latte', price: 'AED —', desc: 'Handcrafted cold coffee creation—add confirmed AED price.', img: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=200' },
+            { category: 'barista', name: 'Botanical Mocktail', price: 'AED —', desc: 'Fresh house mocktail refresher—add confirmed AED price.', img: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=200' },
+            { category: 'sheesha', name: 'Signature Lounge Sheesha', price: 'AED —', desc: 'Curated house sheesha blend—add confirmed AED price.', img: 'https://images.unsplash.com/photo-1527030280862-64139fba04ca?auto=format&fit=crop&w=200' },
+            { category: 'sheesha', name: 'Special Reserve Blend', price: 'AED —', desc: 'Evening lounge blend—add confirmed AED price.', img: 'https://images.unsplash.com/photo-1516054131518-36f784749f1b?auto=format&fit=crop&w=200' }
+        ];
+
+        function renderMenu(filter = 'all') {
+            const container = document.getElementById('menu-container');
+            const filtered = filter === 'all' ? menuData : menuData.filter(i => i.category === filter);
+            container.innerHTML = filtered.map(item => `
+                <div class="menu-item">
+                    <div class="menu-img">
+                        <img src="${item.img}" alt="${item.name}" loading="lazy" onerror="this.style.display='none'; this.parentElement.innerHTML='<i class=\\'fas fa-utensils\\'></i>'">
+                    </div>
+                    <div class="menu-info">
+                        <h5>${item.name} <span>${item.price}</span></h5>
+                        <p>${item.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+        renderMenu();
+
+        function filterMenu(cat, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderMenu(cat);
+        }
+
+        function toggleMenu() {
+            document.getElementById('mobileMenu').classList.toggle('active');
+        }
+
+        // --- Working VIP Form Submission ---
+        async function handleForm(e) {
+            e.preventDefault();
+            const btn = document.getElementById('vipSubmitBtn');
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const interest = document.getElementById('interest').value;
+            const code = '#BZ-' + Math.floor(1000 + Math.random() * 9000);
+
+            btn.disabled = true;
+            btn.textContent = 'Submitting...';
+
+            const payload = { code, name, phone, interest, venue: 'Baazigar Restaurant & Cafe (Al Karama, Dubai)', timestamp: new Date().toISOString() };
+
+            // Store locally as backup & send to webhook if configured
+            try {
+                const existing = JSON.parse(localStorage.getItem('baazigar_vip_leads') || '[]');
+                existing.push(payload);
+                localStorage.setItem('baazigar_vip_leads', JSON.stringify(existing));
+
+                if (VIP_WEBHOOK_URL) {
+                    await fetch(VIP_WEBHOOK_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                }
+            } catch (_) {}
+
+            const waMsg = encodeURIComponent(
+                `Hi Baazigar Cafe, I just submitted a VIP Opening Pass request:\nPass Code: ${code}\nName: ${name}\nPhone: ${phone}\nOption: ${interest}`
+            );
+
+            document.getElementById('guestlistForm').style.display = 'none';
+            document.getElementById('ticket-guest').textContent = `${name} • ${phone}`;
+            document.getElementById('ticket-id').textContent = code;
+            document.getElementById('ticket-pref').textContent = `Selected: ${interest}`;
+            document.getElementById('ticketWaLink').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${waMsg}`;
+            document.getElementById('vip-ticket').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
